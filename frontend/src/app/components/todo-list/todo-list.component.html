@@ -1,0 +1,85 @@
+<div class="todo-container">
+  <div class="add-todo-section">
+    <h2>Add New Todo</h2>
+    <div class="input-group">
+      <input 
+        type="text" 
+        [(ngModel)]="newTodo.title" 
+        placeholder="Todo title"
+        (keyup.enter)="addTodo()"
+        class="input-field"
+      />
+      <input 
+        type="text" 
+        [(ngModel)]="newTodo.description" 
+        placeholder="Description (optional)"
+        (keyup.enter)="addTodo()"
+        class="input-field"
+      />
+      <button (click)="addTodo()" class="btn btn-add">Add</button>
+    </div>
+  </div>
+
+  <div class="todos-section">
+    <h2>My Todos ({{ todos.length }})</h2>
+    <div *ngIf="todos.length === 0" class="empty-state">
+      <p>No todos yet. Create one to get started!</p>
+    </div>
+    
+    <div *ngFor="let todo of todos" class="todo-item" [class.completed]="todo.completed">
+      <div class="todo-checkbox">
+        <input 
+          type="checkbox" 
+          [(ngModel)]="todo.completed"
+          (change)="toggleTodo(todo)"
+          class="checkbox"
+        />
+      </div>
+      
+      <div class="todo-content">
+        <div *ngIf="editingTodoId !== todo.id" class="todo-view">
+          <h3 [class.completed-text]="todo.completed">{{ todo.title }}</h3>
+          <p *ngIf="todo.description">{{ todo.description }}</p>
+        </div>
+        
+        <div *ngIf="editingTodoId === todo.id" class="todo-edit">
+          <input 
+            type="text" 
+            [(ngModel)]="todo.title"
+            class="edit-input"
+          />
+          <input 
+            type="text" 
+            [(ngModel)]="todo.description"
+            class="edit-input"
+          />
+        </div>
+      </div>
+
+      <div class="todo-actions">
+        <button 
+          *ngIf="editingTodoId !== todo.id"
+          (click)="startEditing(todo.id!)"
+          class="btn btn-edit"
+        >Edit</button>
+        
+        <button 
+          *ngIf="editingTodoId === todo.id"
+          (click)="updateTodo(todo)"
+          class="btn btn-save"
+        >Save</button>
+        
+        <button 
+          *ngIf="editingTodoId === todo.id"
+          (click)="cancelEditing()"
+          class="btn btn-cancel"
+        >Cancel</button>
+        
+        <button 
+          (click)="deleteTodo(todo.id!)"
+          class="btn btn-delete"
+        >Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
